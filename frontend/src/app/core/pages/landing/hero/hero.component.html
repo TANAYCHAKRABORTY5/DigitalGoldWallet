@@ -1,0 +1,84 @@
+<section class="border-b border-slate-900 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <div class="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-16 lg:flex-row lg:items-center">
+        <!-- Left -->
+        <div class="flex-1 space-y-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400">
+                DIGITAL GOLD · FINTECH
+            </p>
+            <h1 class="text-4xl sm:text-5xl font-semibold leading-tight">
+                <ng-container *ngIf="hero?.title; else defaultTitle">{{ hero?.title }}</ng-container>
+                <ng-template #defaultTitle>Own <span class="text-yellow-400">Digital Gold</span><br />
+                    in Seconds.</ng-template>
+            </h1>
+            <p class="max-w-xl text-sm text-slate-300">
+                {{ hero?.subtitle || 'Buy, store and convert digital gold securely with live pricing, instant settlement, and full transparency. Start building your gold savings in just a few taps.' }}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <ng-container *ngIf="hero?.ctas?.length; else defaultCtas">
+                    <a *ngFor="let c of hero?.ctas" [routerLink]="c.link"
+                        class="inline-flex items-center rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 px-6 py-2 text-sm font-semibold text-slate-900 shadow-lg shadow-yellow-500/20 hover:brightness-110 transition">
+                        {{ c.text }}
+                    </a>
+                </ng-container>
+                <ng-template #defaultCtas>
+                    <a routerLink="/register"
+                        class="inline-flex items-center rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 px-6 py-2 text-sm font-semibold text-slate-900 shadow-lg shadow-yellow-500/20 hover:brightness-110 transition">
+                        Get Started
+                    </a>
+                    <a routerLink="/login"
+                        class="inline-flex items-center rounded-full border border-slate-600 px-6 py-2 text-sm text-slate-100 hover:border-yellow-400 hover:text-yellow-400 transition">
+                        Log in
+                    </a>
+                </ng-template>
+            </div>
+
+            <div class="flex items-center gap-3 text-xs text-slate-400">
+                <div class="flex -space-x-2">
+                    <div class="h-7 w-7 rounded-full bg-slate-700 border border-slate-900"></div>
+                    <div class="h-7 w-7 rounded-full bg-slate-700 border border-slate-900"></div>
+                    <div
+                        class="h-7 w-7 rounded-full bg-slate-700 border border-slate-900 flex items-center justify-center text-[10px]">
+                        +9k
+                    </div>
+                </div>
+                <span>Trusted by thousands of investors across India.</span>
+            </div>
+        </div>
+
+        <!-- Right -->
+        <div class="flex-1">
+            <div
+                class="relative mx-auto max-w-md rounded-3xl border border-yellow-500/20 bg-slate-900/80 p-6 shadow-[0_0_60px_rgba(250,204,21,0.12)]">
+                <!-- Gold icon / illustration substitute -->
+                <div class="mb-6 flex items-center justify-center">
+                    <div
+                        class="h-24 w-24 rounded-full bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-500 flex items-center justify-center shadow-lg">
+                        <span class="text-3xl text-slate-900">★</span>
+                    </div>
+                </div>
+
+                <h2 class="mb-3 text-center text-lg font-semibold">Your Gold Snapshot</h2>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center justify-between rounded-2xl bg-slate-900/80 px-4 py-3">
+                        <span class="text-slate-400">Wallet Balance</span>
+                        <span class="font-semibold text-yellow-400">₹ 50,000</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-2xl bg-slate-900/80 px-4 py-3">
+                        <span class="text-slate-400">Digital Gold Holdings</span>
+                        <span class="font-semibold">{{ snapshot?.digitalHoldings || '120 g' }}</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-2xl bg-slate-900/80 px-4 py-3">
+                        <span class="text-slate-400">Today’s Gold Price</span>
+                        <span class="font-semibold text-emerald-400">{{ snapshot?.goldPrice || '₹ 6,800 / g' }}</span>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-[11px] text-slate-500 text-center">
+                    Values shown are sample data. Actual values are fetched from live vendors inside the app.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

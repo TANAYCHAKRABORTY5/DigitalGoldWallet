@@ -1,0 +1,3 @@
+/* Home component styles - keep minimal, layout handled by children */
+:host { display: block; }
+

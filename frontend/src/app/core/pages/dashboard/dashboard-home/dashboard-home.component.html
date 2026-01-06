@@ -1,0 +1,165 @@
+<div class="space-y-6">
+
+    <!-- Loading / Error banners -->
+    <div *ngIf="loading" class="rounded-md p-2 bg-slate-800 text-slate-200 text-sm">Loading dashboard...</div>
+    <div *ngIf="errorMessage" class="rounded-md p-2 bg-red-900 text-red-100 text-sm">{{ errorMessage }}</div>
+
+    <!-- Top cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <article *ngFor="let card of statCards"
+            class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400">{{ card.title }}</p>
+                    <p class="mt-1 text-xl font-semibold">{{ card.value }}</p>
+                </div>
+                <div class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-xs text-yellow-400">
+                    ₹
+                </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>{{ card.subtitle }}</span>
+                <span *ngIf="card.badge" class="text-[11px] text-emerald-400">{{ card.badge }}</span>
+            </div>
+        </article>
+    </section>
+
+    <!-- Portfolio & Current Gold Price -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Portfolio breakdown -->
+        <div class="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <h2 class="text-sm font-semibold mb-4">Portfolio Breakdown</h2>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-slate-300">Virtual Gold</span>
+                        <span class="text-slate-200">{{ virtualGoldGrams | number:'1.0-2' }} g · {{ virtualGoldPercentage }}%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-2 bg-gradient-to-r from-yellow-400 to-yellow-500" [style.width.%]="virtualGoldPercentage"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-slate-300">Physical Gold</span>
+                        <span class="text-slate-200">{{ physicalGoldGrams | number:'1.0-2' }} g · {{ physicalGoldPercentage }}%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-2 bg-gradient-to-r from-amber-500 to-amber-600" [style.width.%]="physicalGoldPercentage"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Summary -->
+            <div class="mt-6 pt-4 border-t border-slate-800">
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Total Holdings -->
+                    <div>
+                        <p class="text-xs text-slate-400 mb-1">Total Holdings</p>
+                        <p class="text-lg font-semibold text-yellow-400">{{ getTotalGoldGrams() | number:'1.0-2' }} g</p>
+                    </div>
+                    <!-- Portfolio Value -->
+                    <div>
+                        <p class="text-xs text-slate-400 mb-1">Portfolio Value</p>
+                        <p class="text-lg font-semibold text-emerald-400">₹ {{ getPortfolioValue() | number:'1.0-0' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Gold Price -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-semibold">Gold Price Calculator</h2>
+                <span class="text-[10px] text-slate-500 animate-pulse" *ngIf="loadingGoldPrice">Updating...</span>
+            </div>
+
+            <!-- Weight Selection Buttons -->
+            <div class="grid grid-cols-4 gap-2 mb-4">
+                <button *ngFor="let option of weightOptions"
+                    (click)="updateSelectedWeight(option.value)"
+                    [class.bg-yellow-600]="selectedWeight === option.value"
+                    [class.bg-slate-800]="selectedWeight !== option.value"
+                    [class.text-yellow-100]="selectedWeight === option.value"
+                    [class.text-slate-400]="selectedWeight !== option.value"
+                    class="py-2 rounded-lg text-xs font-semibold transition hover:opacity-90">
+                    {{ option.label }}
+                </button>
+            </div>
+
+            <!-- Price Display -->
+            <div class="space-y-4">
+                <div class="text-center py-4 bg-slate-800/30 rounded-lg">
+                    <p class="text-[11px] text-slate-400 mb-2">Price for {{ selectedWeight }}g</p>
+                    <p class="text-3xl font-bold text-yellow-400">₹ {{ calculatePrice | number:'1.0-0' }}</p>
+                    <p class="text-[10px] text-slate-500 mt-2">@ ₹ {{ currentGoldPrice | number:'1.0-2' }}/g</p>
+                </div>
+
+                <div class="space-y-2 text-[11px]">
+                    <div class="flex items-center justify-between p-2 bg-slate-800/50 rounded">
+                        <span class="text-slate-400">Last Updated:</span>
+                        <span class="text-slate-200">{{ goldPriceUpdatedAt | date:'short' }}</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-slate-800/50 rounded">
+                        <span class="text-slate-400">Total Available:</span>
+                        <span class="text-slate-200">{{ totalGoldAvailable | number:'1.0-2' }} g</span>
+                    </div>
+                </div>
+
+                <button (click)="refreshGoldPrice()" [disabled]="loadingGoldPrice"
+                    class="w-full rounded-lg bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 px-3 py-2 text-xs font-semibold transition">
+                    {{ loadingGoldPrice ? 'Refreshing...' : 'Refresh Price' }}
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent transactions -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+        <div class="mb-4 flex items-center justify-between">
+            <div>
+                <h2 class="text-sm font-semibold">Recent Transactions</h2>
+                <p class="text-[11px] text-slate-500">
+                    Last few activities from your transaction history.
+                </p>
+            </div>
+            <a routerLink="transactions" class="text-[11px] text-slate-300 hover:text-yellow-400 transition">
+                View all
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-xs">
+                <thead class="text-[11px] uppercase text-slate-500 border-b border-slate-800">
+                    <tr>
+                        <th class="py-2 text-left pr-4">Date</th>
+                        <th class="py-2 text-left pr-4">Type</th>
+                        <th class="py-2 text-right pr-4">Amount (₹)</th>
+                        <th class="py-2 text-right pr-4">Gold (g)</th>
+                        <th class="py-2 text-left pr-4">Status</th>
+                        <th class="py-2 text-right">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let tx of recentTransactions" class="border-b border-slate-900/60 last:border-0">
+                        <td class="py-2 pr-4 whitespace-nowrap text-slate-300">{{ tx.date }}</td>
+                        <td class="py-2 pr-4 whitespace-nowrap text-slate-300">{{ tx.type }}</td>
+                        <td class="py-2 pr-4 text-right text-slate-100">{{ tx.amountInr }}</td>
+                        <td class="py-2 pr-4 text-right text-slate-100">{{ tx.goldGrams }}</td>
+                        <td class="py-2 pr-4">
+                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px]"
+                                [ngClass]="getStatusClasses(tx.status)">
+                                {{ tx.status }}
+                            </span>
+                        </td>
+                        <td class="py-2 text-right">
+                            <button class="text-[11px] text-slate-400 hover:text-yellow-400">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

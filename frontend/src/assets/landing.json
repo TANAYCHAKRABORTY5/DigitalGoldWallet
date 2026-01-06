@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "title": "Own Digital Gold in Seconds.",
+    "subtitle": "Buy, store and convert digital gold securely with live pricing and instant settlement.",
+    "ctas": [
+      { "text": "Get Started", "link": "/register" },
+      { "text": "Log in", "link": "/login" }
+    ]
+  },
+  "features": [
+    { "icon": "🛡️", "title": "Secure Storage", "description": "Your gold is stored in insured, regulated vaults with bank-grade encryption." },
+    { "icon": "⚡", "title": "Instant Purchase", "description": "Buy gold in seconds with UPI, netbanking or cards – no paperwork." },
+    { "icon": "🔄", "title": "Easy Conversion", "description": "Convert digital gold to physical delivery through verified vendor branches." },
+    { "icon": "✅", "title": "Transparent Pricing", "description": "Live vendor rates, clear spreads and complete transaction history for every gram." }
+  ],
+  "testimonials": [
+    { "name": "Asha K.", "quote": "Easy and trustworthy — I started saving in gold within minutes." },
+    { "name": "Ravi P.", "quote": "Instant purchases and clear charges. Highly recommended." }
+  ],
+  "snapshot": {
+    "walletBalance": "₹ 0",
+    "digitalHoldings": "0 g",
+    "goldPrice": "₹ 0 / g"
+  }
+}
+

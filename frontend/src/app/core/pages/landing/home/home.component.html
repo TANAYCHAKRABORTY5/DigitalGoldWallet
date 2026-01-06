@@ -1,0 +1,12 @@
+<div class="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <app-navbar></app-navbar>
+
+    <main class="flex-1">
+        <app-hero [hero]="content?.hero" [snapshot]="content?.snapshot"></app-hero>
+        <app-features [features]="content?.features"></app-features>
+        <app-pricing></app-pricing>
+        <app-about></app-about>
+    </main>
+
+    <app-footer></app-footer>
+</div>

@@ -1,0 +1,67 @@
+<header class="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div
+                    class="h-8 w-8 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-slate-900 font-bold text-sm">
+                    DG
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-semibold tracking-wide text-sm">Digital Gold Wallet</span>
+                    <span class="text-[11px] text-slate-400">Own gold in seconds</span>
+                </div>
+            </div>
+
+            <!-- Desktop nav -->
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a routerLink="/" class="hover:text-yellow-400 transition">Home</a>
+                <button (click)="scrollToSection('features')" class="bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer">Features</button>
+                <button (click)="scrollToSection('pricing')" class="bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer">Pricing</button>
+                <button (click)="scrollToSection('about')" class="bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer">About</button>
+                <button (click)="scrollToSection('contact')" class="bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer">Contact</button>
+
+                <div class="h-5 w-px bg-slate-700 mx-1"></div>
+
+                <a routerLink="/login" class="text-sm hover:text-yellow-400 transition">
+                    Login
+                </a>
+                <a routerLink="/register"
+                    class="inline-flex items-center rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 px-4 py-1.5 text-xs font-semibold text-slate-900 shadow-sm hover:brightness-110 transition">
+                    Create Account
+                </a>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <button type="button"
+                class="md:hidden inline-flex items-center justify-center rounded-md border border-slate-700 p-2 text-slate-200 hover:bg-slate-800"
+                (click)="toggleMobileMenu()">
+                <span class="sr-only">Open main menu</span>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path *ngIf="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16" />
+                    <path *ngIf="isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round"
+                        d="M6 6l12 12M18 6l-12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div *ngIf="isMobileMenuOpen" class="md:hidden pb-4">
+            <nav class="flex flex-col gap-2 text-sm">
+                <a routerLink="/" class="py-1 hover:text-yellow-400 transition">Home</a>
+                <button (click)="scrollToSection('features')" class="py-1 bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer text-left">Features</button>
+                <button (click)="scrollToSection('pricing')" class="py-1 bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer text-left">Pricing</button>
+                <button (click)="scrollToSection('about')" class="py-1 bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer text-left">About</button>
+                <button (click)="scrollToSection('contact')" class="py-1 bg-none border-none text-slate-100 hover:text-yellow-400 transition cursor-pointer text-left">Contact</button>
+                <div class="h-px bg-slate-800 my-1"></div>
+                <a routerLink="/login" class="py-1 hover:text-yellow-400 transition">Login</a>
+                <a routerLink="/register"
+                    class="mt-1 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 px-4 py-1.5 text-xs font-semibold text-slate-900 shadow-sm">
+                    Create Account
+                </a>
+            </nav>
+        </div>
+    </div>
+</header>
+

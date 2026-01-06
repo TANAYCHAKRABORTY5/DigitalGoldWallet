@@ -1,0 +1,140 @@
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-sm font-semibold">Vendors & Branches</h2>
+    <span class="text-xs text-slate-400">Total: {{ vendors.length }}</span>
+  </div>
+
+  <div *ngIf="loading" class="flex items-center justify-center py-8">
+    <p class="text-sm text-slate-300">Loading vendors...</p>
+  </div>
+
+  <div *ngIf="error" class="rounded-lg bg-red-500/10 border border-red-500/30 p-3 mb-4">
+    <p class="text-sm text-red-400">{{ error }}</p>
+  </div>
+
+  <div *ngIf="!loading && !error && vendors.length > 0" class="overflow-x-auto">
+    <table class="min-w-full text-xs">
+      <thead class="text-[11px] uppercase text-slate-500 border-b border-slate-800">
+        <tr>
+          <th class="py-3 text-left px-4">Vendor ID</th>
+          <th class="py-3 text-left px-4">Name</th>
+          <th class="py-3 text-left px-4">Contact</th>
+          <th class="py-3 text-right px-4">Gold Qty (g)</th>
+          <th class="py-3 text-center px-4">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of vendors" class="border-b border-slate-900/60 last:border-0 hover:bg-slate-800/30 transition">
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="inline-flex items-center justify-center h-7 w-7 rounded-full bg-slate-800 text-xs font-semibold text-yellow-400">
+              {{ v.id }}
+            </span>
+          </td>
+          <td class="py-3 px-4 whitespace-nowrap text-slate-100 font-medium">{{ v.vendorName || '—' }}</td>
+          <td class="py-3 px-4 text-slate-300 text-[10px]">{{ v.contactPhone || v.email || '—' }}</td>
+          <td class="py-3 px-4 text-right text-slate-100">{{ v.totalGoldQuantity ? (v.totalGoldQuantity | number:'1.0-2') : '0' }}</td>
+          <td class="py-3 px-4 text-center">
+            <button (click)="viewVendor(v)" *ngIf="branches.length >= 0" class="text-[10px] px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-yellow-400 hover:bg-slate-700 transition">
+              View
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && !error && vendors.length === 0" class="flex items-center justify-center py-8">
+    <p class="text-sm text-slate-400">No vendors found</p>
+  </div>
+</div>
+
+<!-- Branches Modal -->
+<div *ngIf="showBranchesModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeBranchesModal()">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[80vh] overflow-y-auto" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="sticky top-0 bg-slate-900 border-b border-slate-800 p-6 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-semibold">{{ selectedVendor?.vendorName || selectedVendor?.name }}</h2>
+        <p class="text-xs text-slate-400 mt-1">Contact: {{ selectedVendor?.contactPhone || selectedVendor?.email || '—' }}</p>
+      </div>
+      <button (click)="closeBranchesModal()" class="text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="p-6 space-y-4">
+      <!-- Vendor Details -->
+      <div class="grid grid-cols-2 gap-4 p-4 bg-slate-800/30 rounded-lg">
+        <div>
+          <p class="text-xs text-slate-400">Vendor ID</p>
+          <p class="text-sm font-semibold">{{ selectedVendor?.id }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Total Gold</p>
+          <p class="text-sm font-semibold">{{ selectedVendor?.totalGoldQuantity | number:'1.0-2' }} g</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Current Price</p>
+          <p class="text-sm font-semibold">₹ {{ selectedVendor?.currentGoldPrice | number:'1.0-2' }}/g</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Contact Person</p>
+          <p class="text-sm font-semibold">{{ selectedVendor?.contactPersonName || '—' }}</p>
+        </div>
+      </div>
+
+      <!-- Branches List -->
+      <div>
+        <h3 class="text-sm font-semibold mb-3">Branches</h3>
+        <div *ngIf="branches.length > 0" class="space-y-3">
+          <div *ngFor="let branch of branches" class="p-4 bg-slate-800/30 rounded-lg border border-slate-700">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs text-slate-400">Branch ID</p>
+                <p class="text-sm font-semibold text-yellow-400">#{{ branch.id }}</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Quantity</p>
+                <p class="text-sm font-semibold">{{ branch.quantity | number:'1.0-2' }} g</p>
+              </div>
+
+              <!-- Address Display -->
+              <div class="col-span-2" *ngIf="branch.address">
+                <p class="text-xs text-slate-400 mb-2">Location</p>
+                <div class="bg-slate-900/50 p-2 rounded text-xs space-y-1">
+                  <p *ngIf="branch.address.street" class="text-slate-200">{{ branch.address.street }}</p>
+                  <p *ngIf="branch.address.city || branch.address.state" class="text-slate-300">
+                    {{ branch.address.city }}<span *ngIf="branch.address.city && branch.address.state">, </span>{{ branch.address.state }}
+                  </p>
+                  <p *ngIf="branch.address.postalCode" class="text-slate-400">{{ branch.address.postalCode }}</p>
+                  <p *ngIf="branch.address.country" class="text-slate-400">{{ branch.address.country }}</p>
+                </div>
+              </div>
+
+              <!-- Fallback if no address -->
+              <div class="col-span-2" *ngIf="!branch.address">
+                <p class="text-xs text-slate-400">Address ID</p>
+                <p class="text-sm text-slate-300">Address #{{ branch.addressId }}</p>
+                <p class="text-xs text-slate-500 mt-1">*Loading address details...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="branches.length === 0" class="text-center py-6">
+          <p class="text-sm text-slate-400">No branches found for this vendor</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Close Button -->
+    <div class="sticky bottom-0 bg-slate-900 border-t border-slate-800 p-6">
+      <button (click)="closeBranchesModal()" class="w-full px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+

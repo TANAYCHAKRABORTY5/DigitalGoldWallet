@@ -1,0 +1,122 @@
+<div
+  class="min-h-screen bg-neutral-950 flex items-center justify-center px-4 border-b border-slate-900 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"
+  [style.backgroundImage]="'url(/assets/coin.png)'"
+  style="
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+  "
+>
+  <div class="relative w-full max-w-md -translate-x-4 md:-translate-x-8">
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-semibold tracking-tight text-white">
+        Welcome To Digital Gold Wallet
+      </h1>
+      <p class="mt-1 text-sm text-gray-400">Please Sign in to continue</p>
+    </div>
+
+    <!-- Card -->
+    <div
+      class="rounded-xl border border-yellow-500/60 bg-slate-900/80 backdrop-blur shadow-2xl"
+    >
+      <div class="p-6 sm:p-8">
+        <h2 class="sr-only">Login</h2>
+
+        <!-- Form -->
+        <form (ngSubmit)="onLogin()" class="space-y-5">
+          <!-- Username -->
+          <div class="space-y-2">
+            <label
+              for="username"
+              class="block text-sm font-medium text-gray-300"
+            >
+              Username
+            </label>
+            <input
+              id="username"
+              [(ngModel)]="username"
+              name="username"
+              required
+              autocomplete="username"
+              placeholder="Enter your username"
+              class="block w-full rounded-lg border border-gray-700 bg-neutral-800/80 px-3 py-2 text-gray-100 placeholder-gray-500 shadow-sm focus:border-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400/50"
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="space-y-2">
+            <label
+              for="password"
+              class="block text-sm font-medium text-gray-300"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              [(ngModel)]="password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="block w-full rounded-lg border border-gray-700 bg-neutral-800/80 px-3 py-2 text-gray-100 placeholder-gray-500 shadow-sm focus:border-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400/50"
+            />
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-between">
+            <label
+              class="inline-flex items-center gap-2 text-sm text-gray-400 select-none"
+            >
+              <input
+                type="checkbox"
+                class="size-4 rounded border-gray-700 bg-neutral-800 text-blue-600 focus:ring-blue-500"
+              />
+              Remember me
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <!-- <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-white font-semibold shadow-sm transition-colors hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+          >
+            Login
+          </button> -->
+
+          <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-br from-yellow-400 to-yellow-600 text-slate-900 font-bold px-4 py-2.5 shadow-sm transition-all duration-200 hover:from-yellow-400 hover:to-amber-600 focus:outline-none focus:ring-2 focus:ring-yellow-300/60 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Login
+          </button>
+        </form>
+
+       
+
+        <!-- Error message -->
+        <p *ngIf="errorMessage" class="mt-4 text-center text-sm text-red-700">
+          {{ errorMessage }}
+        </p>
+        <button
+  routerLink="/register"
+  class="inline-flex mt-4 w-1/4 items-center justify-center
+         rounded-lg border border-blue-500
+         bg-transparent text-blue-600 font-semibold
+         px-4 py-2.5 shadow-sm
+         transition-all duration-200
+         hover:bg-blue-500 hover:text-white
+         focus:outline-none focus:ring-2 focus:ring-blue-300/60
+         active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+  Sign up
+</button>
+      </div>
+    </div>
+
+    <!-- Footer (optional) -->
+    <p class="mt-6 text-center text-xs text-gray-500">
+      © {{ currentYear }} Digital Gold Wallet. All rights reserved.
+    </p>
+  </div>
+</div>

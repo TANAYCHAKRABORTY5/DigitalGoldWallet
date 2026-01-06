@@ -1,0 +1,17 @@
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+  <h2 class="text-sm font-semibold mb-4">My Holdings</h2>
+  <div *ngIf="loading" class="text-sm text-slate-300">Loading holdings...</div>
+  <div *ngIf="error" class="text-sm text-red-400">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="space-y-3">
+    <div>
+      <p class="text-xs text-slate-400">Virtual Gold</p>
+      <p class="text-lg font-semibold">{{ virtual ?? '—' }} g</p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400">Physical Gold</p>
+      <p class="text-lg font-semibold">{{ physical ?? '—' }} g</p>
+    </div>
+  </div>
+</div>
+

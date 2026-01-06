@@ -1,0 +1,105 @@
+<!-- <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+  <h2 class="text-sm font-semibold mb-4">Payments</h2>
+  <div *ngIf="loading" class="text-sm text-slate-300">Loading payments...</div>
+  <div *ngIf="error" class="text-sm text-red-400">{{ error }}</div>
+
+  <div *ngIf="!loading && !error">
+    <ul class="space-y-2 text-sm">
+      <li *ngFor="let p of payments" class="flex justify-between">
+        <span>{{ p.createdAt | date:'short' }} - {{ p.paymentMethod || p.payment_type }}</span>
+        <span>₹ {{ p.amount }}</span>
+      </li>
+    </ul>
+  </div>
+</div>
+ -->
+
+ 
+<div class="rounded-2xl border border-slate-800/60 bg-slate-900/70 p-5 shadow-lg backdrop-blur">
+  <!-- Header -->
+  <div class="mb-4 flex items-center justify-between">
+    <h2 class="text-base font-semibold text-slate-100">Payments</h2>
+    <span
+      *ngIf="!loading && payments?.length"
+      class="text-xs rounded-full bg-slate-800/60 px-2.5 py-1 text-slate-300"
+    >
+      {{ payments.length }} total
+    </span>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="space-y-3">
+    <div class="h-3 w-28 animate-pulse rounded bg-slate-800/70"></div>
+    <ul class="space-y-2">
+      <li
+        *ngFor="let _ of [1,2,3,4]"
+        class="flex items-center justify-between rounded-lg border border-slate-800/60 bg-slate-900 p-3"
+      >
+        <div class="space-y-2">
+          <div class="h-3 w-40 animate-pulse rounded bg-slate-800/70"></div>
+          <div class="h-3 w-24 animate-pulse rounded bg-slate-800/70"></div>
+        </div>
+        <div class="h-5 w-16 animate-pulse rounded bg-slate-800/70"></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Error -->
+  <div
+    *ngIf="error && !loading"
+    class="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300"
+  >
+    {{ error }}
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="!loading && !error && (!payments || payments.length === 0)"
+    class="rounded-lg border border-slate-800/60 bg-slate-900 p-6 text-center"
+  >
+    <div class="mx-auto mb-2 h-10 w-10 rounded-full bg-slate-800/70"></div>
+    <p class="text-sm text-slate-300">No payments found</p>
+    <p class="mt-1 text-xs text-slate-400">Payments will appear here once processed.</p>
+  </div>
+
+  <!-- Table Section -->
+  <div *ngIf="!loading && !error && payments?.length" class="mt-5">
+    <div class="rounded-xl overflow-hidden border border-slate-800/60">
+      <table class="min-w-full divide-y divide-slate-800">
+        <thead class="bg-slate-900/80">
+          <tr>
+            <th class="px-4 py-2 text-left text-xs font-semibold text-slate-300">Date</th>
+            <th class="px-7 py-2 text-left text-xs font-semibold text-slate-300">Method</th>
+            <th class="px-4 py-2 text-right text-xs font-semibold text-slate-300">Amount (INR)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-500 bg-slate-900/40">
+          <tr *ngFor="let p of payments" class="hover:bg-slate-900/70">
+            <td class="px-4 py-2 text-sm text-slate-200">
+              {{ p.createdAt | date:'MMM d, y, h:mm a' }}
+            </td>
+            <td class="px-4 py-2">
+              <span
+                class="text-xs inline-flex items-center rounded-full border-sky-600/30 bg-sky-500/10 text-sky-300 px-2 py-0.5 text-slate-300"
+              >
+                {{ p.paymentMethod || p.payment_type || 'Unknown' }}
+              </span>
+            </td>
+            <td class="px-4 py-2 text-right font-semibold text-slate-100">
+              ₹ {{ p.amount | number:'1.2-2' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div
+       *ngIf="!loading && !error && payments?.length"
+    class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-3"
+  >
+    <div class="text-xs text-slate-400">
+      Last updated: {{ (lastUpdated || today) | date:'short' }}
+    </div>
+  </div>

@@ -1,0 +1,133 @@
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+  <!-- Header with Edit Button -->
+  <div class="flex items-center justify-between">
+    <h2 class="text-sm font-semibold">Profile & Address</h2>
+    <button *ngIf="!editMode && !loading && user"
+      (click)="toggleEditMode()"
+      class="px-3 py-1 rounded-lg bg-yellow-600 hover:bg-yellow-700 text-xs font-semibold transition">
+      Edit Profile
+    </button>
+  </div>
+
+  <!-- Loading & Error States -->
+  <div *ngIf="loading" class="text-sm text-slate-300">Loading profile...</div>
+  <div *ngIf="error" class="text-sm text-red-400">{{ error }}</div>
+
+  <!-- View Mode -->
+  <div *ngIf="!editMode && !loading && !error && user" class="space-y-4">
+    <div>
+      <p class="text-xs text-slate-400">Name</p>
+      <p class="text-lg font-semibold">{{ user.name }}</p>
+    </div>
+
+    <div>
+      <p class="text-xs text-slate-400">Email</p>
+      <p class="text-sm">{{ user.email }}</p>
+    </div>
+
+    <div>
+      <p class="text-xs text-slate-400">Balance</p>
+      <p class="text-sm">₹ {{ user.balance }}</p>
+    </div>
+
+    <div *ngIf="user.address" class="space-y-2">
+      <p class="text-xs text-slate-400">Address</p>
+      <div class="bg-slate-800/30 rounded p-3 text-sm space-y-1">
+        <p *ngIf="user.address.line1 || user.address.street">{{ user.address.line1 || user.address.street }}</p>
+        <p *ngIf="user.address.city">{{ user.address.city }}, {{ user.address.state }}</p>
+        <p *ngIf="user.address.zipCode">{{ user.address.zipCode }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Mode -->
+  <div *ngIf="editMode && !loading && user" class="space-y-4">
+    <form (ngSubmit)="saveProfile()" class="space-y-4">
+      <!-- Name Field -->
+      <div>
+        <label class="text-xs text-slate-400 block mb-2">Name</label>
+        <input
+          type="text"
+          [(ngModel)]="editedUser.name"
+          name="name"
+          placeholder="Enter your name"
+          class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm focus:border-yellow-500 outline-none transition" />
+      </div>
+
+      <!-- Email Field -->
+      <div>
+        <label class="text-xs text-slate-400 block mb-2">Email</label>
+        <input
+          type="email"
+          [(ngModel)]="editedUser.email"
+          name="email"
+          placeholder="Enter your email"
+          class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm focus:border-yellow-500 outline-none transition" />
+      </div>
+
+      <!-- Address Fields -->
+      <div class="space-y-3 pt-3 border-t border-slate-700">
+        <p class="text-xs text-slate-400 font-semibold">Address Information</p>
+
+        <div>
+          <label class="text-xs text-slate-400 block mb-2">Street Address</label>
+          <input
+            type="text"
+            [(ngModel)]="editedUser.address.street"
+            name="line1"
+            placeholder="Enter street address"
+            class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm focus:border-yellow-500 outline-none transition" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-2">City</label>
+            <input
+              type="text"
+              [(ngModel)]="editedUser.address.city"
+              name="city"
+              placeholder="City"
+              class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm focus:border-yellow-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-2">State</label>
+            <input
+              type="text"
+              [(ngModel)]="editedUser.address.state"
+              name="state"
+              placeholder="State"
+              class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm focus:border-yellow-500 outline-none transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 block mb-2">Zip Code</label>
+          <input
+            type="text"
+            [(ngModel)]="editedUser.address.zipCode"
+            name="zipCode"
+            placeholder="Zip Code"
+            class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm focus:border-yellow-500 outline-none transition" />
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-3 pt-4">
+        <button
+          type="submit"
+          [disabled]="savingProfile"
+          class="flex-1 px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-sm font-semibold transition">
+          {{ savingProfile ? 'Saving...' : 'Save Changes' }}
+        </button>
+        <button
+          type="button"
+          (click)="cancelEdit()"
+          [disabled]="savingProfile"
+          class="flex-1 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

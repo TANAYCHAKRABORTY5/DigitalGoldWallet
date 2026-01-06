@@ -1,0 +1,456 @@
+<div class="space-y-6">
+  <!-- Admin Only Warning -->
+  <div *ngIf="!isAdmin" class="rounded-xl border border-red-800 bg-red-900/20 p-4 text-center">
+    <p class="text-red-400 text-sm font-semibold">⚠️ Admin Access Required</p>
+    <p class="text-red-300 text-xs mt-1">You do not have permission to access the API Explorer. This feature is restricted to administrators only.</p>
+  </div>
+
+  <div *ngIf="isAdmin" class="space-y-6">
+    <!-- Header -->
+    <div>
+      <h1 class="text-2xl font-bold">API Explorer</h1>
+      <p class="text-xs text-slate-400 mt-1">Test and explore API endpoints</p>
+    </div>
+
+    <!-- User Operations -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-semibold text-slate-200">User Operations</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div (click)="openEndpoint('createUser')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Create User</h3>
+            <p class="text-xs text-slate-400 mt-1">Add new user profile</p>
+          </div>
+          <span class="text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded">POST</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getUserById')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">User By ID</h3>
+            <p class="text-xs text-slate-400 mt-1">Get user details</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getUserByName')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">User By Name</h3>
+            <p class="text-xs text-slate-400 mt-1">Search by name</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getBalance')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Check Balance</h3>
+            <p class="text-xs text-slate-400 mt-1">Get user balance</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transaction Operations -->
+  <section class="space-y-3">
+    <h2 class="text-sm font-semibold text-slate-200">Transaction Operations</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div (click)="openEndpoint('getTransactionHistory')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">User Transactions</h3>
+            <p class="text-xs text-slate-400 mt-1">Get user tx history</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getAllTransactions')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">All Transactions</h3>
+            <p class="text-xs text-slate-400 mt-1">Get all transactions</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getPaymentsByUser')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Payments By User</h3>
+            <p class="text-xs text-slate-400 mt-1">Get user payments</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getPhysicalByUser')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Physical Tx</h3>
+            <p class="text-xs text-slate-400 mt-1">Physical transactions</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vendor Operations -->
+  <section class="space-y-3">
+    <h2 class="text-sm font-semibold text-slate-200">Vendor Operations</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div (click)="openEndpoint('getVendorList')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">All Vendors</h3>
+            <p class="text-xs text-slate-400 mt-1">Get vendor list</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getVendorById')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Vendor By ID</h3>
+            <p class="text-xs text-slate-400 mt-1">Get vendor details</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getVendorByName')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Vendor By Name</h3>
+            <p class="text-xs text-slate-400 mt-1">Search by name</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('updateVendorPrice')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Update Price</h3>
+            <p class="text-xs text-slate-400 mt-1">Update gold price</p>
+          </div>
+          <span class="text-xs bg-amber-900/30 text-amber-400 px-2 py-1 rounded">PUT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branch Operations -->
+  <section class="space-y-3">
+    <h2 class="text-sm font-semibold text-slate-200">Branch Operations</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div (click)="openEndpoint('getVendorBranchesByVendor')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Branches By Vendor</h3>
+            <p class="text-xs text-slate-400 mt-1">Get vendor branches</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('getBranchesByCity')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Branches By City</h3>
+            <p class="text-xs text-slate-400 mt-1">Get city branches</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Holdings & Conversion -->
+  <section class="space-y-3">
+    <h2 class="text-sm font-semibold text-slate-200">Holdings & Conversion</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div (click)="openEndpoint('getHoldingsByUser')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Virtual Holdings</h3>
+            <p class="text-xs text-slate-400 mt-1">Get user holdings</p>
+          </div>
+          <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded">GET</span>
+        </div>
+      </div>
+      <div (click)="openEndpoint('convertToPhysical')" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 cursor-pointer hover:bg-slate-800/70 transition">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-sm font-semibold">Convert to Physical</h3>
+            <p class="text-xs text-slate-400 mt-1">Convert virtual gold</p>
+          </div>
+          <span class="text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded">POST</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Overlay -->
+  <div *ngIf="selectedEndpoint" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeEndpoint()">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-slate-900 border-b border-slate-800 p-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-semibold">{{ getEndpointTitle() }}</h2>
+          <p class="text-xs text-slate-400 mt-1">{{ getEndpointDescription() }}</p>
+        </div>
+        <button (click)="closeEndpoint()" class="text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 space-y-6">
+        <!-- Input Parameters -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-semibold text-slate-200">Parameters</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" [ngSwitch]="selectedEndpoint">
+            <!-- User ID field -->
+            <ng-container *ngSwitchCase="'getUserById'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">User ID</label>
+                <input type="number" [(ngModel)]="userId" placeholder="Enter user ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- User By Name -->
+            <ng-container *ngSwitchCase="'getUserByName'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Name</label>
+                <input type="text" [(ngModel)]="name" placeholder="Enter user name" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Create User -->
+            <ng-container *ngSwitchCase="'createUser'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Name</label>
+                <input type="text" [(ngModel)]="name" placeholder="Enter user name" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Email</label>
+                <input type="text" [(ngModel)]="email" placeholder="Enter email" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Balance Check -->
+            <ng-container *ngSwitchCase="'getBalance'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">User ID</label>
+                <input type="number" [(ngModel)]="userId" placeholder="Enter user ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Transaction History -->
+            <ng-container *ngSwitchCase="'getTransactionHistory'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">User ID</label>
+                <input type="number" [(ngModel)]="userId" placeholder="Enter user ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Payments By User -->
+            <ng-container *ngSwitchCase="'getPaymentsByUser'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">User ID</label>
+                <input type="number" [(ngModel)]="userId" placeholder="Enter user ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Physical By User -->
+            <ng-container *ngSwitchCase="'getPhysicalByUser'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">User ID</label>
+                <input type="number" [(ngModel)]="userId" placeholder="Enter user ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Vendor By ID -->
+            <ng-container *ngSwitchCase="'getVendorById'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Vendor ID</label>
+                <input type="number" [(ngModel)]="vendorId" placeholder="Enter vendor ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Vendor By Name -->
+            <ng-container *ngSwitchCase="'getVendorByName'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Vendor Name</label>
+                <input type="text" [(ngModel)]="name" placeholder="Enter vendor name" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Update Vendor Price -->
+            <ng-container *ngSwitchCase="'updateVendorPrice'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">New Price</label>
+                <input type="number" [(ngModel)]="newPrice" placeholder="Enter new gold price" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Branches By Vendor -->
+            <ng-container *ngSwitchCase="'getVendorBranchesByVendor'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Vendor ID</label>
+                <input type="number" [(ngModel)]="vendorId" placeholder="Enter vendor ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Branches By City -->
+            <ng-container *ngSwitchCase="'getBranchesByCity'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">City Name</label>
+                <input type="text" [(ngModel)]="name" placeholder="Enter city name" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Virtual Holdings -->
+            <ng-container *ngSwitchCase="'getHoldingsByUser'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">User ID</label>
+                <input type="number" [(ngModel)]="userId" placeholder="Enter user ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+
+            <!-- Convert to Physical -->
+            <ng-container *ngSwitchCase="'convertToPhysical'">
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Holding ID</label>
+                <input type="number" [(ngModel)]="holdingId" placeholder="Enter holding ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-2">Branch ID</label>
+                <input type="number" [(ngModel)]="branchId" placeholder="Enter branch ID" class="w-full rounded p-2 bg-slate-800 text-sm border border-slate-700 focus:border-yellow-500 outline-none" />
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Response -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-slate-200">Response</h3>
+            <div class="flex items-center gap-3">
+              <span *ngIf="loading" class="text-xs text-yellow-400">Loading...</span>
+              <button (click)="toggleRaw()" class="text-xs px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">{{ showRaw ? 'Pretty' : 'Raw JSON' }}</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-800 border border-slate-700 rounded p-4 min-h-[200px] max-h-[400px] overflow-y-auto text-xs">
+            <!-- Error card -->
+            <div *ngIf="error" class="text-red-400">
+              <div class="font-semibold mb-2 text-slate-300">Error</div>
+              <div class="grid gap-3">
+                <div class="p-3 rounded bg-red-900/10 border border-red-700 text-sm">
+                  <div class="font-medium">Message</div>
+                  <div class="mt-1 break-words">{{ error?.message || error || (error | json) }}</div>
+                </div>
+                <div *ngIf="error?.status" class="p-3 rounded bg-red-900/10 border border-red-700 text-sm">
+                  <div class="font-medium">Status</div>
+                  <div class="mt-1">{{ error.status }}</div>
+                </div>
+                <pre *ngIf="showRaw" class="whitespace-pre-wrap break-words">{{ stringify(error) }}</pre>
+              </div>
+            </div>
+
+            <!-- Success / Output -->
+            <div *ngIf="!error && output">
+              <div *ngIf="showRaw" class="text-green-400">
+                <div class="font-semibold mb-2 text-slate-300">Raw JSON</div>
+                <pre class="whitespace-pre-wrap break-words">{{ formatOutput(output) }}</pre>
+              </div>
+
+              <div *ngIf="!showRaw">
+                <!-- If primitive value -->
+                <div *ngIf="!isObject(output) && !isArray(output)" class="p-3 rounded bg-slate-900/50 border border-slate-700">
+                  <div class="font-medium text-slate-300">Result</div>
+                  <div class="mt-2 text-slate-200">{{ prettyValue(output) }}</div>
+                </div>
+
+                <!-- If object -->
+                <div *ngIf="isObject(output)" class="grid gap-3">
+                  <div *ngFor="let k of getKeys(output)" class="p-3 rounded bg-slate-900/50 border border-slate-700">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="text-xs text-slate-400">{{ k }}</div>
+                        <div class="font-medium text-slate-200 mt-1">{{ getItemTitle(output[k]) }}</div>
+                      </div>
+                      <div *ngIf="isObject(output[k]) || isArray(output[k])">
+                        <button (click)="toggleItem(k)" class="text-xs px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">{{ isExpanded(k) ? 'Hide' : 'View' }}</button>
+                      </div>
+                    </div>
+
+                    <div *ngIf="(isObject(output[k]) || isArray(output[k])) && isExpanded(k)" class="mt-3 p-2 bg-slate-900/30 rounded">
+                      <pre class="whitespace-pre-wrap break-words">{{ stringify(output[k]) }}</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- If array -->
+                <div *ngIf="isArray(output)" class="space-y-3">
+                  <div class="text-slate-300 font-medium">Items ({{ output.length }})</div>
+                  <div *ngFor="let item of output; let i = index" class="p-3 rounded bg-slate-900/50 border border-slate-700">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <div class="text-xs text-slate-400">Item {{ i + 1 }}</div>
+                        <div class="font-medium text-slate-200">{{ getItemTitle(item) }}</div>
+                      </div>
+                      <div>
+                        <button (click)="toggleItem(i)" class="text-xs px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">{{ isExpanded(i) ? 'Hide' : 'View' }}</button>
+                      </div>
+                    </div>
+
+                    <div *ngIf="isExpanded(i)" class="mt-3 p-2 bg-slate-900/30 rounded">
+                      <div *ngIf="isObject(item)">
+                        <div *ngFor="let k of getKeys(item)" class="mb-2">
+                          <div class="text-xs text-slate-400">{{ k }}</div>
+                          <div class="text-slate-200">{{ prettyValue(item[k]) }}</div>
+                        </div>
+                      </div>
+                      <div *ngIf="isArray(item)">
+                        <pre class="whitespace-pre-wrap break-words">{{ stringify(item) }}</pre>
+                      </div>
+                      <div *ngIf="!isObject(item) && !isArray(item)">
+                        <div class="text-slate-200">{{ prettyValue(item) }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Fallback raw JSON if unknown shape -->
+                <div *ngIf="!isObject(output) && !isArray(output) && isString(output)" class="mt-2 text-slate-200">
+                   {{ output }}
+                 </div>
+
+              </div>
+            </div>
+
+            <div *ngIf="!error && !output && !loading" class="text-slate-400">
+              Click the Execute button to see results...
+            </div>
+          </div>
+        </div>
+
+        <!-- Execute Button -->
+        <div class="flex gap-3 pt-4">
+          <button (click)="executeEndpoint()" [disabled]="loading" class="flex-1 px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-sm font-semibold transition">
+            {{ loading ? 'Executing...' : 'Execute' }}
+          </button>
+          <button (click)="closeEndpoint()" class="flex-1 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

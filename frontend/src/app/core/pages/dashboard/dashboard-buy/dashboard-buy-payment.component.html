@@ -1,0 +1,40 @@
+<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 max-w-xl">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm font-semibold">Payment</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div *ngIf="purchaseDetails" class="space-y-1">
+        <div class="text-sm text-slate-300">You are purchasing <strong>{{ purchaseDetails.grams }} g</strong> ({{ purchaseDetails.amount }} x {{ purchaseDetails.unitLabel }})</div>
+        <div class="text-sm text-yellow-400 font-semibold">Total: ₹ {{ purchaseDetails.total | number:'1.0-2' }}</div>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Amount (₹)</label>
+        <input type="number" min="0" step="any" [(ngModel)]="manualAmount" [disabled]="!!purchaseDetails" class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm outline-none focus:border-yellow-500" />
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Grams (optional)</label>
+        <input type="number" min="0" step="any" [(ngModel)]="manualGrams" [disabled]="!!purchaseDetails" class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm outline-none focus:border-yellow-500" />
+        <p class="text-[11px] text-slate-500 mt-1" *ngIf="!purchaseDetails">If you enter grams here, a gold purchase will be created after successful payment.</p>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Payment Method</label>
+        <select [(ngModel)]="selectedMethod" class="w-full rounded-lg p-3 bg-slate-800 border border-slate-700 text-sm outline-none focus:border-yellow-500">
+          <option *ngFor="let m of methods" [value]="m.value">{{ m.label }}</option>
+        </select>
+      </div>
+
+      <div *ngIf="error" class="text-xs text-red-400">{{ error }}</div>
+      <div *ngIf="success" class="text-xs text-emerald-400">{{ success }}</div>
+
+      <div class="flex gap-3 pt-4">
+        <button (click)="confirmPayment()" [disabled]="processing || !canConfirm()" class="flex-1 px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-sm font-semibold transition">
+          {{ processing ? 'Processing...' : (purchaseDetails ? 'Confirm Payment & Purchase' : 'Make Payment') }}
+        </button>
+        <button (click)="cancel()" class="flex-1 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition">Cancel</button>
+      </div>
+    </div>
+  </div>
